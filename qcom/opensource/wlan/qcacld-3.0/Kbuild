@@ -88,13 +88,7 @@ endef
 
 define _add-wlan-objs
   ifneq ($(2),)
-    ifeq ($(KERNEL_SUPPORTS_NESTED_COMPOSITES),y)
-      OBJS_DIRS += $(dir $(2))
-      OBJS += $(1).o
-      $(1)-y := $(2)
-    else
-      OBJS += $(2)
-    endif
+    OBJS += $(2)
   endif
 endef
 
