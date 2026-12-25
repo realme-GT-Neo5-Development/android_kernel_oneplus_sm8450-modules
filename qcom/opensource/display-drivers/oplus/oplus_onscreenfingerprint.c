@@ -1596,6 +1596,7 @@ bool oplus_ofp_backlight_filter(void *dsi_panel, unsigned int bl_level)
 			OFP_INFO("oplus_ofp_hbm_mode:%u\n", p_oplus_ofp_params->hbm_mode);
 			OPLUS_OFP_TRACE_INT("oplus_ofp_hbm_mode", p_oplus_ofp_params->hbm_mode);
 			oplus_ofp_set_hbm_state(false);
+			oplus_hbm_pwm_state(panel, false);
 			OFP_DEBUG("backlight is 0, set hbm mode and hbm state to false\n");
 
 			if (p_oplus_ofp_params->aod_unlocking) {
