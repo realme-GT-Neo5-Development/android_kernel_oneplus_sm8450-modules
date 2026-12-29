@@ -16,9 +16,6 @@
 #include "oplus_onscreenfingerprint.h"
 #endif /* OPLUS_FEATURE_DISPLAY_ONSCREENFINGERPRINT */
 
-/*#include "oplus_mm_kevent_fb.h"*/
-
-
 #define FFL_LEVEL_START 2
 #define FFL_LEVEL_END  236
 #define FFLUPRARE  1

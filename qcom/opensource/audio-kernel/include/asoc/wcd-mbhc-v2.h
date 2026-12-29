@@ -15,10 +15,6 @@
 #include <linux/extcon-provider.h>
 #include "wcdcal-hwdep.h"
 #include <sound/jack.h>
-#if IS_ENABLED(CONFIG_OPLUS_FEATURE_MM_FEEDBACK)
-#include <linux/pm_wakeup.h>
-#define HEADSET_ERR_FB_VERSION    "1.0.0"
-#endif
 
 #define TOMBAK_MBHC_NC	0
 #define TOMBAK_MBHC_NO	1
@@ -673,10 +669,6 @@ struct wcd_mbhc {
 	bool enable_hp_impedance_detect;
 	#endif /* OPLUS_ARCH_EXTENDS */
 
-	#if IS_ENABLED(CONFIG_OPLUS_FEATURE_MM_FEEDBACK)
-	struct delayed_work hp_irq_chk_work;
-	struct wakeup_source *hp_wake_lock;
-	#endif /* OPLUS_FEATURE_MM_FEEDBACK */
 };
 
 void wcd_mbhc_find_plug_and_report(struct wcd_mbhc *mbhc,
