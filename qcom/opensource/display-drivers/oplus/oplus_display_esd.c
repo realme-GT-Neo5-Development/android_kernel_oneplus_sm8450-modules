@@ -125,11 +125,9 @@ bool oplus_display_validate_reg_read(struct dsi_panel *panel)
 	if (group_matched)
 		return true;
 
-	cnt += scnprintf(payload + cnt, sizeof(payload) - cnt, "DisplayDriverID@@408$$");
-	cnt += scnprintf(payload + cnt, sizeof(payload) - cnt, "ESD:");
 	for (i = 0; i < len; ++i)
 		cnt += scnprintf(payload + cnt, sizeof(payload) - cnt, " [0x%02X]", config->return_buf[i]);
-	DSI_MM_ERR("ESD check failed:%s\n", payload);
+	DSI_ERR("ESD check failed:%s\n", payload);
 
 	return false;
 }

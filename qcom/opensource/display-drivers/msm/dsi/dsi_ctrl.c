@@ -27,7 +27,6 @@
 #endif
 
 #ifdef OPLUS_FEATURE_DISPLAY
-#include <soc/oplus/system/oplus_mm_kevent_fb.h>
 #include "../oplus/oplus_display_private_api.h"
 #endif /* OPLUS_FEATURE_DISPLAY */
 
@@ -53,15 +52,6 @@
 		fmt, c->name, ##__VA_ARGS__)
 #define DSI_CTRL_WARN(c, fmt, ...)	DRM_WARN("[msm-dsi-warn]: %s: " fmt,\
 		c ? c->name : "inv", ##__VA_ARGS__)
-
-#ifdef OPLUS_FEATURE_DISPLAY
-#define DSI_CTRL_MM_ERR(c, fmt, ...) \
-	do { \
-		DRM_DEV_ERROR(NULL, "[msm-dsi-error]: %s: "\
-				fmt, c ? c->name : "inv", ##__VA_ARGS__); \
-		mm_fb_display_kevent_named(MM_FB_KEY_RATELIMIT_1H, fmt, ##__VA_ARGS__); \
-	} while(0)
-#endif /* OPLUS_FEATURE_DISPLAY */
 
 struct dsi_ctrl_list_item {
 	struct dsi_ctrl *ctrl;
@@ -404,7 +394,7 @@ static void dsi_ctrl_dma_cmd_wait_for_done(struct dsi_ctrl *dsi_ctrl)
 		status = dsi_hw_ops.get_interrupt_status(&dsi_ctrl->hw);
 		if (status & mask) {
 #ifdef OPLUS_FEATURE_DISPLAY
-			DSI_CTRL_MM_ERR(dsi_ctrl, "DisplayDriverID@@416$$dma_tx done but irq not triggered, status=%X, mask=%X\n",
+			DSI_CTRL_ERR(dsi_ctrl, "dma_tx done but irq not triggered, status=%X, mask=%X\n",
 					status, mask);
 #endif /* OPLUS_FEATURE_DISPLAY */
 #if IS_ENABLED(CONFIG_OPLUS_FEATURE_THEIA)
@@ -418,12 +408,8 @@ static void dsi_ctrl_dma_cmd_wait_for_done(struct dsi_ctrl *dsi_ctrl)
 					"dma_tx done but irq not triggered\n");
 		} else {
 			SDE_EVT32(dsi_ctrl->cell_index, SDE_EVTLOG_ERROR);
-			DSI_CTRL_ERR(dsi_ctrl,
-					"Command transfer failed\n");
-#ifdef OPLUS_FEATURE_DISPLAY
-			DSI_CTRL_MM_ERR(dsi_ctrl, "DisplayDriverID@@401$$Command transfer failed, status=%X, mask=%X\n",
+			DSI_CTRL_ERR(dsi_ctrl, "Command transfer failed, status=%X, mask=%X\n",
 					status, mask);
-#endif /* OPLUS_FEATURE_DISPLAY */
 		}
 		dsi_ctrl_disable_status_interrupt(dsi_ctrl,
 					DSI_SINT_CMD_MODE_DMA_DONE);
@@ -1183,9 +1169,6 @@ static int dsi_ctrl_enable_supplies(struct dsi_ctrl *dsi_ctrl, bool enable)
 		if (rc < 0) {
 			DSI_CTRL_ERR(dsi_ctrl,
 				"Power resource enable failed, rc=%d\n", rc);
-#ifdef OPLUS_FEATURE_DISPLAY
-			DSI_CTRL_MM_ERR(dsi_ctrl, "DisplayDriverID@@406$$Power resource enable failed, rc=%d\n", rc);
-#endif /* OPLUS_FEATURE_DISPLAY */
 #if IS_ENABLED(CONFIG_OPLUS_FEATURE_THEIA)
 			theia_send_event(THEIA_EVENT_HARDWARE_ERROR, THEIA_LOGINFO_KERNEL_LOG, current->pid, "Power resource enable failed");
 #endif
@@ -1197,9 +1180,6 @@ static int dsi_ctrl_enable_supplies(struct dsi_ctrl *dsi_ctrl, bool enable)
 				&dsi_ctrl->pwr_info.host_pwr, true);
 			if (rc) {
 				DSI_CTRL_ERR(dsi_ctrl, "failed to enable host power regs\n");
-#ifdef OPLUS_FEATURE_DISPLAY
-				DSI_CTRL_MM_ERR(dsi_ctrl, "DisplayDriverID@@406$$failed to enable host power regs\n");
-#endif /* OPLUS_FEATURE_DISPLAY */
 #if IS_ENABLED(CONFIG_OPLUS_FEATURE_THEIA)
 				theia_send_event(THEIA_EVENT_HARDWARE_ERROR, THEIA_LOGINFO_KERNEL_LOG, current->pid, "failed to enable host power regs");
 #endif
